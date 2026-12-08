@@ -8,6 +8,15 @@
 
 The recovered-rotation Hermite approach builds on published cubic Hermite interpolation but includes independent modeling and recovery choices; results should not be presented as a direct reproduction or full validation of the cited published formulation. **Research prototype, not certified structural-analysis software.** The Redwood benchmark includes self-weight and consistently integrated end-face traction; its one-dimensional beam reference is not the exact 3D stress solution.
 
+> [!IMPORTANT]
+> **Research scope — three versus six degrees of freedom, higher-order elements, and computational limitations**
+>
+> Although the source code supports six degrees of freedom per node (three translations and three rotations), many of the examples and numerical studies presented here use three translational degrees of freedom to remain computationally tractable. The available examples therefore do not represent the full capabilities of the code. Higher-degree Hermite interpolation elements beyond the documented formulations are not yet showcased, and the corresponding higher-order solution and convergence studies have not been fully enumerated.
+>
+> **Preliminary research observations suggest that six-degree-of-freedom formulations can, in some cases, yield estimated load capacities approximately 50% lower than those predicted by three-degree-of-freedom models, with potentially larger reductions in particular configurations.** These observations are provisional and problem-dependent, not a universal load-reduction factor or a validated structural design rating. Comparable boundary conditions, material and failure criteria, and mesh-converged stress fields are required before such differences can be attributed to the formulation or relied upon for design.
+>
+> High-resolution, higher-order six-degree-of-freedom analyses impose substantial demands on memory, matrix assembly, and solver resources. On commonly available computing hardware, such studies can require prohibitively long runtimes. The present documentation and numerical studies stop short of a comprehensive investigation primarily because of these computational resource limitations, rather than because all higher-order capabilities have been exhausted. Further systematic verification and convergence studies remain open research objectives.
+
 > **MANDATORY STRESS-SAMPLING POLICY — NEVER USE CENTROIDS FOR STRESS.**
 > Stress maps and sampled extrema must use directly calculated source-element or
 > 95%-inset visualization-subcell **corner** stresses. No element-center or
