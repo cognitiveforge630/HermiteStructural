@@ -915,6 +915,26 @@ and an engineer. Displacement is screened using a separate **L/360
 serviceability example**, not a Redwood damage threshold. Von Mises is **not**
 a failure criterion for anisotropic wood.
 
+### USDA Forest Service — clear-wood strength properties (PSI)
+
+The USDA Forest Service, Forest Products Laboratory (FPL), publishes experimentally measured clear, straight-grained coast Redwood (*Sequoia sempervirens*) properties separately for old-growth and young-growth material. The following values are reported directly in inch-pound units (1 lbf/in² = 1 psi), not converted from rounded SI values.
+
+**Source:** C. Adam Senalik and Benjamin Farber (2021), *Wood Handbook—Wood as an Engineering Material*, General Technical Report FPL–GTR–282, Chapter 5, “Mechanical Properties of Wood,” [Table 5–3b, p. 5–13](https://research.fs.usda.gov/download/treesearch/62244.pdf#page=13) and [Table 5–7, p. 5–26](https://research.fs.usda.gov/download/treesearch/62244.pdf#page=26). See the [official USDA publication record](https://research.fs.usda.gov/treesearch/62244).
+
+| Clear-wood property (psi) | Old-growth, green | Old-growth, 12% moisture | Young-growth, green | Young-growth, 12% moisture |
+|:--|--:|--:|--:|--:|
+| Tension parallel to grain — ultimate (Table 5–7) | 9,400 | Not reported | 9,100 | Not reported |
+| Tension perpendicular to grain — ultimate | 260 | 240 | 300 | 250 |
+| Compression parallel to grain — maximum crushing stress | 4,200 | 6,150 | 3,110 | 5,220 |
+| Compression perpendicular to grain — proportional-limit stress | 420 | 700 | 270 | 520 |
+| Shear parallel to grain — maximum shear stress | 800 | 940 | 890 | 1,110 |
+| Bending — modulus of rupture (nominal failure stress) | 7,500 | 10,000 | 5,900 | 7,900 |
+
+The longitudinal tensile data in Table 5–7 use green specimens (the old-growth category is named “Virgin” there). The handbook notes that the average tensile strength of the tested softwoods at 12% moisture is approximately 13% higher than in the green condition, but this is not a directly reported dry Redwood tensile value; no species-specific dry value is inferred here. The shear and perpendicular tension entries average radial and tangential measurements; they do not establish separate LR, LT, and RT failure limits. Perpendicular compression is reported at the proportional limit rather than a defined ultimate failure stress.
+
+> [!IMPORTANT]
+> **Measured clear-wood strengths are not allowable structural design stresses.** These are laboratory reference averages for small, defect-free specimens, not guaranteed minimum strengths or ratings for Select Structural lumber. Grain orientation, knots, moisture, member size, load duration, stress concentrations and combined stresses affect failure. The existing graded-lumber design references above remain the inputs to the current benchmark stress screening; the USDA values are provided for material context and future failure-model research, not as replacement solver limits. No load ratings or numerical results have been recalculated.
+
 Load: **−12.8 lbf downward end-face traction** plus an **assumed** 0.0174 lbf/in³ specific weight (~30.1 lbf/ft³)
 **volume-integrated self-weight** (−66.816 lbf), total −79.616 lbf.
 The load is retained because preliminary bending/shear/deflection checks pass.
