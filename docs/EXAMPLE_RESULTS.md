@@ -6,12 +6,12 @@ and `γ=0.0174 lbf/in³` integrated over the volume; total `Fy=-79.616 lbf`.
 The table below is the original recovered-rotation Hermite family on Hex8
 connectivity; these rows are not the newer conventional Hex27/Hex64 elements.
 
-| Method | Nodes | Tip uy (in) | Euler-Bernoulli beam uy (in) | Difference |
-|---|---|---:|---:|---:|
-| linear | 3×3×5 | −0.005385648 | −0.116149091 | 95.363160% |
-| quadratic | 3×3×5 | −0.094852324 | −0.116149091 | 18.335716% |
-| cubic | 3×3×5 | −0.114796439 | −0.116149091 | 1.164582% |
-| cubic | 3×3×9 | −0.115608854 | −0.116149091 | 0.465124% |
+| Method | Nodes | Tip uy (in) | Euler-Bernoulli beam uy (in) | Difference | Nodal DOFs per node |
+|---|---|---:|---:|---:| :--: |
+| linear | 3×3×5 | −0.005385648 | −0.116149091 | 95.363160% | **6 DOF** |
+| quadratic | 3×3×5 | −0.094852324 | −0.116149091 | 18.335716% | **6 DOF** |
+| cubic | 3×3×5 | −0.114796439 | −0.116149091 | 1.164582% | **6 DOF** |
+| cubic | 3×3×9 | −0.115608854 | −0.116149091 | 0.465124% | **6 DOF** |
 
 Cubic raw **σzz** interior relative L² disagreement with beam theory:
 3×3×5 subdivision 2 ≈ 9.12%; 3×3×9 subdivision 3 ≈ 2.16%.

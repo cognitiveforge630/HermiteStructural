@@ -16,6 +16,10 @@ The recovered-rotation Hermite approach builds on published cubic Hermite interp
 > **Preliminary research observations suggest that six-degree-of-freedom formulations can, in some cases, yield estimated load capacities approximately 50% lower than those predicted by three-degree-of-freedom models, with potentially larger reductions in particular configurations.** These observations are provisional and problem-dependent, not a universal load-reduction factor or a validated structural design rating. Comparable boundary conditions, material and failure criteria, and mesh-converged stress fields are required before such differences can be attributed to the formulation or relied upon for design.
 >
 > High-resolution, higher-order six-degree-of-freedom analyses impose substantial demands on memory, matrix assembly, and solver resources. On commonly available computing hardware, such studies can require prohibitively long runtimes. The present documentation and numerical studies stop short of a comprehensive investigation primarily because of these computational resource limitations, rather than because all higher-order capabilities have been exhausted. Further systematic verification and convergence studies remain open research objectives.
+>
+> **Higher-order six-DOF implementation status:** Successful implementations and research runs of higher-node `HermiteHex64` and `LagrangeHex64` formulations with all six nodal degrees of freedom have been reported by the project maintainer in separate development work. This public checkout does not yet demonstrate their complete six-DOF implementations, assembly procedures, or reproducible higher-order six-DOF result sets. Future blog articles may present the implementation and verification details. The reported development milestone is distinct from independently reproducible evidence in this repository and does not establish mesh convergence, certified stress accuracy, or structural design suitability.
+>
+> **Do not confuse the element name with its DOF configuration.** The recovered-rotation Hermite Hex8 studies below use six nodal unknowns, whereas the published conventional Lagrange Hex27/Hex64 comparison runs use only three translations per node. The name `HermiteHex64` refers to separate higher-node research, not the cubic recovered-rotation Hermite Hex8 demonstrated here.
 
 > **MANDATORY STRESS-SAMPLING POLICY — NEVER USE CENTROIDS FOR STRESS.**
 > Stress maps and sampled extrema must use directly calculated source-element or
@@ -31,15 +35,17 @@ The recovered-rotation Hermite approach builds on published cubic Hermite interp
 
 **Read the Hermite results first.** The following four tables collect the recorded Hermite comparisons previously dispersed throughout the README. The values are reproduced **without changing their numerical results**. These are specific research diagnostics against classical beam references, not proven 3D solution errors, guarantees of stress convergence, or approval for structural design. The conventional Lagrange results are retained separately for independent comparisons.
 
+**Reading the DOF labels:** **6 DOF** = three translations (`u_x`, `u_y`, `u_z`) and three nodal rotations (`theta_x`, `theta_y`, `theta_z`) in the solved formulation; **3 DOF** = three translations only, without independent rotational unknowns. Counts are per shared node (per vertex for the recovered-rotation Hex8), before essential constraints; KKT multipliers are not nodal DOFs. The label describes the actual recorded run, not the potential capabilities of an element family. Fixing or releasing nodal rotations at a support does not turn a six-DOF formulation into a three-DOF one. See [formulations](docs/FORMULATIONS.md), [archived Hermite results](docs/EXAMPLE_RESULTS.md), and the [conventional Lagrange study](docs/HIGHER_NODE_HEX27_HEX64_STUDY_20261027.md).
+
 ### Hermite variant comparison
 
 On the same **3×3×5 vertex grid (16 physical Hex8 cells)**, with the same Redwood material and loading, these are the recorded tip displacements. Linear/quadratic/cubic here denote **derivative-recovery variants using cubic Hermite interpolation**.
 
-| Hermite formulation | Tip displacement | Signed displacement-magnitude difference from beam theory |
-|:--------------------|-----------------:|----------------------------:|
-| Linear | −0.005386 in | −95.36% |
-| Quadratic | −0.094852 in | −18.34% |
-| Cubic | −0.114796 in | −1.16% |
+| Hermite formulation | Tip displacement | Signed displacement-magnitude difference from beam theory | Nodal DOFs per node |
+|:--------------------|-----------------:|----------------------------:| :--: |
+| Linear | −0.005386 in | −95.36% | **6 DOF** |
+| Quadratic | −0.094852 in | −18.34% | **6 DOF** |
+| Cubic | −0.114796 in | −1.16% | **6 DOF** |
 
 The analytical beam reference is **−0.116149 in**. Signed percentage = `100 × (|FEM| − |beam|) / |beam|`. A smaller discrepancy to this approximate beam reference is **not** a proof of a smaller true 3D discretization error. See [same-mesh tests and commands](#same-mesh-all-three-formulations).
 
@@ -47,10 +53,10 @@ The analytical beam reference is **−0.116149 in**. Signed percentage = `100 ×
 
 These are **interior longitudinal bending-stress** comparisons for the cubic recovered-rotation Hermite formulation, not global three-dimensional stress-accuracy certificates.
 
-| Cubic mesh | Signed tip displacement-magnitude difference | Interior longitudinal stress relative L² discrepancy (unsigned) |
-|:--|--:|--:|
-| 3×3×5 | −1.165% | 9.12% |
-| 3×3×9 | −0.465% | 2.16% |
+| Cubic mesh | Signed tip displacement-magnitude difference | Interior longitudinal stress relative L² discrepancy (unsigned) | Nodal DOFs per node |
+|:--|--:|--:| :--: |
+| 3×3×5 | −1.165% | 9.12% | **6 DOF** |
+| 3×3×9 | −0.465% | 2.16% | **6 DOF** |
 
 Tip percentages are signed comparisons of displacement magnitudes; the longitudinal stress column is an **unsigned relative L² discrepancy** against beam theory over the central half-span. The 3×3×5 stress result used 2 display subdivisions and 3×3×9 used 3; therefore, these two stress figures are **sampling-confounded** and must not be represented as controlled stress convergence. See [cubic stress diagnostics](#cubic-stress-distribution-a-separate-quantitative-check).
 
@@ -58,18 +64,18 @@ Tip percentages are signed comparisons of displacement magnitudes; the longitudi
 
 Cubic **nonlocal recovered-rotation Hex8** study. Tip values compare the free-end displacement. Shear and moment values compare **integrated interior section resultants**, over the middle half-span, with classical beam theory; **they are not pointwise shear-stress errors**.
 
-| Element formulation | Node mesh | Tip ± (%) | Max interior section shear vs beam, signed (%) | Shear ± (%) | Max interior section moment vs beam, signed (%) | Moment ± (%) |
-|:--|:--|--:|--:|--:|--:|--:|
-| Cubic Hermite Hex8 (nonlocal recovery) | 3×3×5 | −1.165 | +18.84 | +18.84 | +9.35 | +9.35 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 3×3×9 | −0.465 | −20.57 | −20.57 | −3.23 | −3.23 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 3×3×17 | +0.408 | −8.05 | −8.05 | −2.30 | −2.30 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 3×3×33 | +1.108 | −6.12 | −6.12 | −0.32 | −0.32 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×9 | **+0.186** | −15.06 | −15.06 | −2.59 | −2.59 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×17 | +0.671 | −2.04 | −2.04 | −1.67 | −1.67 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×33 | +1.144 | +0.39 | +0.39 | −0.19 | −0.19 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×65 | +1.541 | +0.0045 | +0.0045 | +0.25 | +0.25 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×129 | +1.774 | +**0.0029** | +0.0029 | +0.37 | +0.37 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 7×7×17 | +1.063 | −2.08 | −2.08 | −1.00 | −1.00 |
+| Element formulation | Node mesh | Tip ± (%) | Max interior section shear vs beam, signed (%) | Shear ± (%) | Max interior section moment vs beam, signed (%) | Moment ± (%) | Nodal DOFs per node |
+|:--|:--|--:|--:|--:|--:|--:| :--: |
+| Cubic Hermite Hex8 (nonlocal recovery) | 3×3×5 | −1.165 | +18.84 | +18.84 | +9.35 | +9.35 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 3×3×9 | −0.465 | −20.57 | −20.57 | −3.23 | −3.23 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 3×3×17 | +0.408 | −8.05 | −8.05 | −2.30 | −2.30 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 3×3×33 | +1.108 | −6.12 | −6.12 | −0.32 | −0.32 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×9 | **+0.186** | −15.06 | −15.06 | −2.59 | −2.59 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×17 | +0.671 | −2.04 | −2.04 | −1.67 | −1.67 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×33 | +1.144 | +0.39 | +0.39 | −0.19 | −0.19 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×65 | +1.541 | +0.0045 | +0.0045 | +0.25 | +0.25 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×129 | +1.774 | +**0.0029** | +0.0029 | +0.37 | +0.37 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 7×7×17 | +1.063 | −2.08 | −2.08 | −1.00 | −1.00 | **6 DOF** |
 
 Signed differences use `100 × (|FEM| − |beam|) / |beam|`; a plus sign means greater FEM magnitude. The repeated shear/moment ± columns preserve the archived reporting format. **The 0.0029% figure is one section-shear resultant discrepancy, not 0.0029% local stress accuracy.** The Hermite benchmark uses displacement-trace constraints plus fixed nodal rotations, whereas the conventional Lagrange comparison uses a translation-only clamp, so the boundary conditions are not identical. See [the full densification discussion and graph](#cubic-hermite-hex8-densification-section-resultant-study).
 
@@ -77,10 +83,10 @@ Signed differences use `100 × (|FEM| − |beam|) / |beam|`; a plus sign means g
 
 A **separate 7×7×17 cubic Hermite support-compliance experiment**, not a result for the default fixed-face clamp. The spring foundation changes the boundary-value problem; the archived spring-study runner is not included in this checkout.
 
-| Quantity | FEM | Classical beam reference | Absolute relative difference |
-|:--|--:|--:|--:|
-| Free-end tip u_y (in) | −0.122732 | −0.116149 | **5.667%** |
-| Shear tau_yz at displayed maximum-difference sample (psi) | −2.43699 | −2.02894 | **20.111%** |
+| Quantity | FEM | Classical beam reference | Absolute relative difference | Nodal DOFs per node |
+|:--|--:|--:|--:| :--: |
+| Free-end tip u_y (in) | −0.122732 | −0.116149 | **5.667%** | **6 DOF** |
+| Shear tau_yz at displayed maximum-difference sample (psi) | −2.43699 | −2.02894 | **20.111%** | **6 DOF** |
 
 The local shear figure refers to one sampled near-clamp location, **not** the maximum stress of a converged 3D solution. See [spring support methods, map, and limitations](#distributed-spring-support-clamp-region-sensitivity).
 
@@ -505,6 +511,8 @@ interpolation nodes, including the extra nodes within Hex27/Hex64 elements.
 Both conventional families use translation-only clamps and the same
 material, loading, and section-sampling convention.
 
+**All four recorded Lagrange runs in the following table are 3-DOF displacement-only demonstrations.** The 3×3×5 sample JSON files explicitly record three DOFs per node; the 3×5×25 labels follow the archived study's documented global node and translational DOF counts (raw dense-run archives are not included). None of these rows represents a six-DOF LagrangeHex64 or HermiteHex64 solve.
+
 \* **Comparison location and scope:** tip displacement is compared at the free end (z = 120 in). Shear and moment are integrated over cross-sections sampled at source-element axial coordinates zeta = -0.9 and +0.9, with the reported maximum taken over the middle half-span (z = 30–90 in). These section-resultant percentages do not measure local stress accuracy. **Local FE-versus-theory stress differences near the fixed clamp (z = 0) and the loaded end (z = 120 in) may be significantly higher and are not bounded by the percentages in this table.**
 
 <div style="border: 2px solid #d97706; border-left: 6px solid #d97706; background-color: #fff8e7; color: #292524; border-radius: 8px; padding: 16px 20px; margin: 18px 0;">
@@ -521,12 +529,12 @@ Checks should also distinguish an idealized perfectly rigid clamp, sharp edges, 
 
 </div>
 
-| Element type | Source vertex grid | Physical cells | Global nodes | Signed tip vs beam (%) | Max middle-half section shear vs beam (%) | Max middle-half section moment vs beam (%) |
-|:--|:--|--:|--:|--:|--:|--:|
-| Quadratic Lagrange Hex27 | 3×3×5 | 16 | 225 | +1.3648 | +72.61185 | +7.95556 |
-| Cubic Lagrange Hex64 | 3×3×5 | 16 | 637 | +1.8750 | −2.53271 | −0.40601 |
-| Quadratic Lagrange Hex27 | 3×5×25 | 192 | 2,205 | ±2.0021* | ±2.1811* | ±0.16016* |
-| Cubic Lagrange Hex64 | 3×5×25 | 192 | 6,643 | ±2.0244* | **±0.01313*** | **±0.000328*** |
+| Element type | Source vertex grid | Physical cells | Global nodes | Signed tip vs beam (%) | Max middle-half section shear vs beam (%) | Max middle-half section moment vs beam (%) | Nodal DOFs per node |
+|:--|:--|--:|--:|--:|--:|--:| :--: |
+| Quadratic Lagrange Hex27 | 3×3×5 | 16 | 225 | +1.3648 | +72.61185 | +7.95556 | **3 DOF** |
+| Cubic Lagrange Hex64 | 3×3×5 | 16 | 637 | +1.8750 | −2.53271 | −0.40601 | **3 DOF** |
+| Quadratic Lagrange Hex27 | 3×5×25 | 192 | 2,205 | ±2.0021* | ±2.1811* | ±0.16016* | **3 DOF** |
+| Cubic Lagrange Hex64 | 3×5×25 | 192 | 6,643 | ±2.0244* | **±0.01313*** | **±0.000328*** | **3 DOF** |
 
 **Sign convention:** Signed differences compare FEM magnitudes against the corresponding beam-reference magnitudes: `100 × (|FEM| − |beam|) / |beam|`. **+** means higher FEM magnitude; **−** means lower. Section signs refer to the locations of the respective maximum middle-half discrepancies. **±*** means the original unsigned magnitude is preserved, but its direction cannot be established from the archived summary alone; the 3×5×25 raw solve/section records are not included in this repository. No sign is assumed.
 

@@ -37,18 +37,18 @@ error bound. Section locations change with the mesh, which affects maxima.
 
 All rows below are the nonlocal cubic Hermite formulation on Hex8 connectivity.
 
-| Node mesh | FE tip Uy (in) | Tip vs beam (%) | Worst interior shear vs beam (%) | Worst interior moment vs beam (%) |
-|---|---:|---:|---:|---:|
-| 3×3×5 | −0.114796439 | 1.1646 | 18.8384 | 9.3508 |
-| 3×3×9 | −0.115608854 | 0.4651 | 20.5657 | 3.2255 |
-| 3×3×17 | −0.116622812 | 0.4079 | 8.0528 | 2.2964 |
-| 3×3×33 | −0.117436153 | 1.1081 | 6.1162 | 0.3158 |
-| 5×5×9 | −0.116365539 | 0.1864 | 15.0603 | 2.5935 |
-| 5×5×17 | −0.116928301 | 0.6709 | 2.0419 | 1.6725 |
-| 5×5×33 | −0.117477507 | 1.1437 | 0.3905 | 0.1935 |
-| 5×5×65 | −0.117938502 | 1.5406 | 0.0045 | 0.2457 |
-| 5×5×129 | −0.118209067 | 1.7736 | 0.0029 | 0.3661 |
-| 7×7×17 | −0.117383300 | 1.0626 | 2.0800 | 0.9950 |
+| Node mesh | FE tip Uy (in) | Tip vs beam (%) | Worst interior shear vs beam (%) | Worst interior moment vs beam (%) | Nodal DOFs per node |
+|---|---:|---:|---:|---:| :--: |
+| 3×3×5 | −0.114796439 | 1.1646 | 18.8384 | 9.3508 | **6 DOF** |
+| 3×3×9 | −0.115608854 | 0.4651 | 20.5657 | 3.2255 | **6 DOF** |
+| 3×3×17 | −0.116622812 | 0.4079 | 8.0528 | 2.2964 | **6 DOF** |
+| 3×3×33 | −0.117436153 | 1.1081 | 6.1162 | 0.3158 | **6 DOF** |
+| 5×5×9 | −0.116365539 | 0.1864 | 15.0603 | 2.5935 | **6 DOF** |
+| 5×5×17 | −0.116928301 | 0.6709 | 2.0419 | 1.6725 | **6 DOF** |
+| 5×5×33 | −0.117477507 | 1.1437 | 0.3905 | 0.1935 | **6 DOF** |
+| 5×5×65 | −0.117938502 | 1.5406 | 0.0045 | 0.2457 | **6 DOF** |
+| 5×5×129 | −0.118209067 | 1.7736 | 0.0029 | 0.3661 | **6 DOF** |
+| 7×7×17 | −0.117383300 | 1.0626 | 2.0800 | 0.9950 | **6 DOF** |
 
 All ten used fixed KKT displacement trace **and** fixed nodal rotations,
 identical modulus/gravity/traction, SciPy, and fourth-order section
@@ -120,18 +120,20 @@ and required reproducible fallback.
 
 ### Boundary conditions are a material numerical uncertainty
 
+**Both fixed-spin and free-spin cases use the same six-DOF nodal formulation.** Free spin changes the support constraints, not the number of nodal unknowns.
+
 The standard case imposes a zero displacement trace on the fixed face **and**
 fixes nodal rotations. Research comparisons with free nodal rotation at the
 same zero face trace (`--displacement-only-clamp`) gave:
 
-| Mesh | Clamp constraint | Tip vs beam (%) | Worst interior shear vs beam (%) |
-|---|---|---:|---:|
-| 3×3×5 | Fixed spin | 1.1646 | 18.8384 |
-| 3×3×5 | Free spin | 0.1048 | 25.8599 |
-| 3×3×9 | Fixed spin | 0.4651 | 20.5657 |
-| 3×3×9 | Free spin | 0.9047 | 12.6568 |
-| 3×3×17 | Fixed spin | 0.4079 | 8.0528 |
-| 3×3×17 | Free spin | 1.4192 | 7.0156 |
+| Mesh | Clamp constraint | Tip vs beam (%) | Worst interior shear vs beam (%) | Nodal DOFs per node |
+|---|---|---:|---:| :--: |
+| 3×3×5 | Fixed spin | 1.1646 | 18.8384 | **6 DOF** |
+| 3×3×5 | Free spin | 0.1048 | 25.8599 | **6 DOF** |
+| 3×3×9 | Fixed spin | 0.4651 | 20.5657 | **6 DOF** |
+| 3×3×9 | Free spin | 0.9047 | 12.6568 | **6 DOF** |
+| 3×3×17 | Fixed spin | 0.4079 | 8.0528 | **6 DOF** |
+| 3×3×17 | Free spin | 1.4192 | 7.0156 | **6 DOF** |
 
 These choices define different discrete boundary problems, rather than
 interchangeable mesh solutions. True Cauchy displacement-Dirichlet data do
@@ -163,12 +165,12 @@ raw stress is numerically continuous at these tested interfaces. This does
 **not** imply local equilibrium or prove global H(div) admissibility under
 natural traction conditions. The sampled **volume** residual is nonzero:
 
-| Mesh | One cell-center residual RMS (lbf/in³) | Eight Gauss points/cell residual RMS (lbf/in³) |
-|---|---:|---:|
-| 3×3×9 | 0.8521 | 1.8281 |
-| 3×3×17 | 0.7033 | 1.5139 |
-| 3×3×33 | 0.6627 | 1.3685 |
-| 5×5×9 | 1.2780 | Not calculated |
+| Mesh | One cell-center residual RMS (lbf/in³) | Eight Gauss points/cell residual RMS (lbf/in³) | Nodal DOFs per node |
+|---|---:|---:| :--: |
+| 3×3×9 | 0.8521 | 1.8281 | **6 DOF** |
+| 3×3×17 | 0.7033 | 1.5139 | **6 DOF** |
+| 3×3×33 | 0.6627 | 1.3685 | **6 DOF** |
+| 5×5×9 | 1.2780 | Not calculated | **6 DOF** |
 
 The *large sampling dependence* makes clear that midpoint-only residuals are
 not a verified norm. The denser calculation is a **numerical approximation**,

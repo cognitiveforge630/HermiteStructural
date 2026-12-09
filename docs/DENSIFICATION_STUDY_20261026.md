@@ -21,13 +21,13 @@ four-point Gaussian quadrature in both cross-section directions. The table
 uses one section at each element's axial midpoint (`ζ=0`). Maxima are taken
 over `30 ≤ z ≤ 90 in`, the middle half of the 120-inch span.
 
-| Element formulation | Node mesh | Axial elements | Axial element length (in) | Tip vs beam (%) | Maximum midpoint shear-resultant discrepancy (%) | Maximum midpoint moment discrepancy (%) |
-|:--|:--|--:|--:|--:|--:|--:|
-| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×9 | 8 | 15.0000 | 0.186354 | 15.060272 | 2.593506 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×17 | 16 | 7.5000 | 0.670870 | 2.041864 | 1.672473 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×33 | 32 | 3.7500 | 1.143716 | 0.390481 | 0.193469 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×65 | 64 | 1.8750 | 1.540615 | 0.004483 | 0.245697 |
-| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×129 | 128 | 0.9375 | 1.773562 | 0.002908 | 0.366085 |
+| Element formulation | Node mesh | Axial elements | Axial element length (in) | Tip vs beam (%) | Maximum midpoint shear-resultant discrepancy (%) | Maximum midpoint moment discrepancy (%) | Nodal DOFs per node |
+|:--|:--|--:|--:|--:|--:|--:| :--: |
+| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×9 | 8 | 15.0000 | 0.186354 | 15.060272 | 2.593506 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×17 | 16 | 7.5000 | 0.670870 | 2.041864 | 1.672473 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×33 | 32 | 3.7500 | 1.143716 | 0.390481 | 0.193469 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×65 | 64 | 1.8750 | 1.540615 | 0.004483 | 0.245697 | **6 DOF** |
+| Cubic Hermite Hex8 (nonlocal recovery) | 5×5×129 | 128 | 0.9375 | 1.773562 | 0.002908 | 0.366085 | **6 DOF** |
 
 ![Measured 5×5 axial series and separate 7×7×17 transverse-refinement point](figures/cubic_densification.svg)
 
@@ -54,12 +54,12 @@ element midpoints. A fresh 5×5×65 solve used `ζ = −0.5, 0, +0.5`, correspon
 to the quarter, middle and three-quarter positions of each axial element.
 This produced 192 sections, including 96 in the middle half of the span.
 
-| Parent section position | Maximum interior shear-resultant discrepancy (%) |
-|:--|--:|
-| −0.5 | 0.021624 |
-| 0.0 | 0.004483 |
-| +0.5 | 0.022961 |
-| Maximum over all three positions | **0.022961** |
+| Parent section position | Maximum interior shear-resultant discrepancy (%) | Nodal DOFs per node |
+|:--|--:| :--: |
+| −0.5 | 0.021624 | **6 DOF** |
+| 0.0 | 0.004483 | **6 DOF** |
+| +0.5 | 0.022961 | **6 DOF** |
+| Maximum over all three positions | **0.022961** | **6 DOF** |
 
 The worst sampled section was at `z=89.53125 in`. The repeated solve's tip
 and midpoint shear metric matched the saved 5×5×65 case. The expanded

@@ -54,11 +54,11 @@ All `--mode solve` runs are **explicit opt-ins**. Without a `--mode`, the tool o
 
 ### Exact sizes for the intended 3×5×25 comparison
 
-| Scheme | Physical elements | Shared mesh nodes | Translation/spin DOFs | Face interpolation nodes |
-|---|---:|---:|---:|---:|
-| Existing nonlocal cubic Hermite Hex8 | 192 | 375 | 2,250 (6/vertex), plus independent KKT constraints | 4 geometric face corners; nonlocal trace |
-| Standard quadratic Hex27 | 192 | 2,205 | 6,615 (3/node) | 9 |
-| Standard cubic Hex64 | 192 | 6,643 | 19,929 (3/node) | 16 |
+| Scheme | Physical elements | Shared mesh nodes | Translation/spin DOFs | Face interpolation nodes | Nodal DOFs per node |
+|---|---:|---:|---:|---:| :--: |
+| Existing nonlocal cubic Hermite Hex8 | 192 | 375 | 2,250 (6/vertex), plus independent KKT constraints | 4 geometric face corners; nonlocal trace | **6 DOF** |
+| Standard quadratic Hex27 | 192 | 2,205 | 6,615 (3/node) | 9 | **3 DOF** |
+| Standard cubic Hex64 | 192 | 6,643 | 19,929 (3/node) | 16 | **3 DOF** |
 
 Numbers exclude the large fill-in of the sparse direct factorization. The Hex64 assembly has 7,077,888 uncoalesced dense local matrix contributions, about 162 MiB for bare 64-bit value plus two 64-bit indices alone; actual peak storage can be **substantially larger**.
 
@@ -69,6 +69,8 @@ Every solved case writes JSON and `*_sections.csv` with source (not visualizatio
 **Reference formulas and signs:** Downward `P<0` and `rho>0` in lbf/in³; `w=-rho*B*H` is signed load per length. At section `z` with `r=L-z`: `V_y = P - rho*BH*r` and `M_x = -P*r + (rho*BH/2)*r²`. Total externally applied force `F_y = P - rho*BHL` and external `M_x = -P*L + (rho*BH*L²)/2` about the fixed-face origin; the support reaction should cancel both. For the current example these are `-79.616 lbf` and `+5544.96 lbf·in`. The beam tip reference is `-0.1161490909 in` including distributed self-weight. No material calibration occurs.
 
 ### Small reproducibility smoke result (not the intended large study)
+
+**DOF configuration: 3 DOF per node for both Hex27 and Hex64 columns.** These are conventional translation-only Lagrange runs, not six-DOF higher-node demonstrations.
 
 We ran only `nx=3, ny=3, nz=5` for both conventional element families, with 16 physical elements and translation-only clamps. These results were calculated using the new implementations; they are **not** manufactured reference answers or convergence claims:
 
@@ -85,6 +87,8 @@ This shows why simply seeing a high degree or good global equilibrium **does not
 
 ### Latest matched-mesh result: 3×5×25
 
+**DOF configuration: 3 DOF per node for both archived Lagrange results.** The raw large-run archives are unavailable in this checkout; this classification follows the documented nodal and translation DOF counts.
+
 The repository now contains both conventional-element solves for the planned
 3×5×25 vertex mesh (192 physical cells). Hex27 and Hex64 use the same
 translation-only clamp, material, loads, source-section locations, and
@@ -93,10 +97,10 @@ this direct table: a 3×5×25 Hermite solve with the same displacement-only
 clamp is not present in the outputs, and the older fixed-spin Hermite runs
 have a different boundary condition.
 
-| Element type | Physical elements | Global nodes | Translation DOFs | Tip vs beam (%) | Max middle-half section shear vs beam (%) | Max middle-half section moment vs beam (%) |
-|:--|--:|--:|--:|--:|--:|--:|
-| Standard quadratic Lagrange Hex27 | 192 | 2,205 | 6,615 | 2.0021 | 2.1811 | 0.16016 |
-| Standard cubic Lagrange Hex64 | 192 | 6,643 | 19,929 | 2.0244 | 0.01313 | 0.000328 |
+| Element type | Physical elements | Global nodes | Translation DOFs | Tip vs beam (%) | Max middle-half section shear vs beam (%) | Max middle-half section moment vs beam (%) | Nodal DOFs per node |
+|:--|--:|--:|--:|--:|--:|--:| :--: |
+| Standard quadratic Lagrange Hex27 | 192 | 2,205 | 6,615 | 2.0021 | 2.1811 | 0.16016 | **3 DOF** |
+| Standard cubic Lagrange Hex64 | 192 | 6,643 | 19,929 | 2.0244 | 0.01313 | 0.000328 | **3 DOF** |
 
 ![Hex27 and Hex64 discrepancies at the coarse and 3×5×25 node meshes](figures/hex27_hex64_mesh_comparison.svg)
 
