@@ -8,6 +8,19 @@
 
 The recovered-rotation Hermite approach builds on published cubic Hermite interpolation but includes independent modeling and recovery choices; results should not be presented as a direct reproduction or full validation of the cited published formulation. **Research prototype, not certified structural-analysis software.** The Redwood benchmark includes self-weight and consistently integrated end-face traction; its one-dimensional beam reference is not the exact 3D stress solution.
 
+> [!NOTE]
+> **A note from the author — development methodology and ongoing research**
+>
+> This project has been developed with the assistance of machine-generated source code under the author's technical guidance and direction. This approach was deliberately adopted to accelerate research, numerical experimentation, and the exploration of complex finite element formulations.
+>
+> As the research matures, the intention is to progressively translate, refactor, and reorganize the generated implementations into more human-readable, human-authored, maintainable, and thoroughly documented source code.
+>
+> Given the complexity and scope of this undertaking, there may be implementation deficiencies, mathematical inconsistencies, or numerical issues of which the author is not yet aware. Readers are encouraged to approach the current implementation with appropriate scientific scrutiny. Constructive criticism and independent verification are welcomed.
+>
+> **What we are attempting here is by no means a trivial undertaking.** Higher-order finite element formulations, six-degree-of-freedom kinematics, nonconforming discretizations, matrix-free solution methods, and rigorous stress-convergence verification present substantial mathematical, computational, and software engineering challenges.
+>
+> We ask readers to bear with us as this research continues to evolve. The objective is not simply to produce working software, but to develop a mathematically sound, transparent, reproducible, and computationally practical finite element framework.
+
 > [!IMPORTANT]
 > **Research scope — three versus six degrees of freedom, higher-order elements, and computational limitations**
 >
