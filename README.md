@@ -21,6 +21,17 @@ The recovered-rotation Hermite approach builds on published cubic Hermite interp
 >
 > **Do not confuse the element name with its DOF configuration.** The recovered-rotation Hermite Hex8 studies below use six nodal unknowns, whereas the published conventional Lagrange Hex27/Hex64 comparison runs use only three translations per node. The name `HermiteHex64` refers to separate higher-node research, not the cubic recovered-rotation Hermite Hex8 demonstrated here.
 
+> [!NOTE]
+> **Future research direction — mixed three- and six-DOF cantilever meshes**
+>
+> Although displacement-only (three-DOF) solid elements can require substantial refinement to resolve bending-dominated behavior and local stress gradients, they can provide useful results for the single-cantilever benchmark presented here when the relevant quantities of interest (QoIs) are verified. The six-DOF formulations under investigation offer additional kinematic representation that may improve bending and near-clamp resolution, but incur substantially greater computational cost and implementation overhead. Six DOFs alone do not guarantee greater accuracy; the comparison must be established through controlled convergence studies.
+>
+> A planned extension of the matrix-free p-nonconforming solver is to support mixed three- and six-DOF element formulations within a single mesh. Higher-degree six-DOF elements would be concentrated in the critical clamp region, with more economical three-DOF elements used elsewhere where they meet the required QoI tolerances. This requires compatible displacement traces, consistent treatment of rotational unknowns, and verification of force and moment transfer across mixed interfaces; polynomial-order compatibility alone is insufficient.
+>
+> A complementary research strategy is to introduce a support-side extension (stub) behind the nominal clamp section, relocating the artificial fixed boundary away from the cantilever region of interest. The objective is to determine whether nonconvergent boundary-localized stresses can be confined to the stub while obtaining converged displacement, tension, compression, and shear QoIs throughout the retained cantilever. The stub would remain in the computational model but be excluded from the reported cantilever extrema only when physically justified and explicitly documented.
+>
+> **Verification objective:** demonstrate location-matched QoI changes of 2% or less under systematic refinement throughout the retained cantilever, including the nominal clamp section, using direct corner or inset-corner stress evaluations. Stub-length sensitivity, interface consistency, equilibrium, and equivalence to the intended physical support must also be assessed. A stub changes the boundary-value problem unless equivalence is established; moving a singularity does not by itself validate the original idealized clamp or justify excluding a physical failure region. This is a proposed research direction, not a demonstrated capability or certified structural result.
+
 > **MANDATORY STRESS-SAMPLING POLICY — NEVER USE CENTROIDS FOR STRESS.**
 > Stress maps and sampled extrema must use directly calculated source-element or
 > 95%-inset visualization-subcell **corner** stresses. No element-center or
