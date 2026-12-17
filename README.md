@@ -8,6 +8,13 @@
 
 The recovered-rotation Hermite approach builds on published cubic Hermite interpolation but includes independent modeling and recovery choices; results should not be presented as a direct reproduction or full validation of the cited published formulation. **Research prototype, not certified structural-analysis software.** The Redwood benchmark includes self-weight and consistently integrated end-face traction; its one-dimensional beam reference is not the exact 3D stress solution.
 
+> [!WARNING]
+> **[Known bugs and numerical limitations](docs/BUG_REPORT.md)** include stress results carried over from earlier runs and convergence reports that can mix different loads. Use a fresh output directory for each load case and check the inputs before comparing meshes.
+>
+> **A note from the author.** The architecture is still new (*une architecture nouvelle*) and has yet to be optimized. I may never patch some of these flaws in this version. The part I most want readers to study is **derivative recovery**. Start with [the linear recovery routine](core/elements/linear.py#L38-L79), then compare [quadratic](core/elements/quadratic.py) and [cubic](core/elements/cubic.py) recovery.
+>
+> The Hermite routines use mesh connectivity to find neighboring nodes and fit derivatives from their translations. Wider neighborhoods increase the work and memory needed to assemble the stiffness matrix. I use the Lagrange elements as independent checks. They compute derivatives locally and avoid that extra work, which can make them faster in these examples. Total runtime also depends on mesh size, polynomial order and the solver.
+
 > [!NOTE]
 > **A note from the author — development methodology and ongoing research**
 >
